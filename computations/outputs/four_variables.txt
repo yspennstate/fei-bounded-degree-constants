@@ -1,0 +1,17 @@
+R (float) all      d=2  2.685107
+R (float) all      d=3  3.294222
+R (float) all      d=4  3.710971
+R (float) odd      d=3  2.002021
+R (float) even     d=4  2.798091
+R (float) baleven  d=4  2.283777
+R (float) even     d=2  1.721348
+R (float) baleven  d=2  1.000000
+violations: gran 0, eq2 0, lem22 0, thm 0, cor 0
+max H/I    all      d=2  2.000000   (R 2.685107)
+max H/I    all      d=3  2.955890   (R 3.294222)
+max H/I    all      d=4  3.402476   (R 3.710971)
+max H/I    baleven  d=2  1.000000   (R 1.000000)
+max H/I    baleven  d=4  0.800000   (R 2.283777)
+max H/I    even     d=2  1.333333   (R 1.721348)
+max H/I    even     d=4  2.216917   (R 2.798091)
+max H/I    odd      d=3  1.477945   (R 2.002021)

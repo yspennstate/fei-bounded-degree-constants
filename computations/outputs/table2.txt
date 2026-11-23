@@ -1,0 +1,6 @@
+2 + 4/ln 2 = 7.7707801635
+all f            d=41  R <= 7.7317835526 (printed 7.731784, gap 2.0e-30)   d=42  R >= 7.7836662832 (printed 7.783666, gap 2.4e-30)  ok
+odd f            d=53  R <= 7.7141721506 (printed 7.714173, gap 3.3e-30)   d=55  R >= 7.8024342175 (printed 7.802434, gap 5.1e-30)  ok
+even f           d=50  R <= 7.7525032736 (printed 7.752504, gap 2.1e-30)   d=52  R >= 7.8443960426 (printed 7.844396, gap 4.8e-31)  ok
+balanced even f  d=54  R <= 7.7124951651 (printed 7.712496, gap 7.1e-31)   d=56  R >= 7.8002551063 (printed 7.800255, gap 1.9e-30)  ok
+all rows agree

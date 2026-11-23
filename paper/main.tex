@@ -1,0 +1,393 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bits}{\{-1,1\}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\I}{\mathsf I}
+\newcommand{\V}{\mathsf V}
+\newcommand{\B}{\mathsf B}
+\newcommand{\wh}[1]{\widehat{#1}}
+\setlist{itemsep=3pt,topsep=5pt}
+\raggedbottom
+
+\title[Entropy--influence constants for bounded degree]{Explicit Fourier entropy--influence constants for Boolean functions of bounded degree}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\date{23 November 2026}
+
+\begin{document}
+\begin{abstract}
+For a Boolean function $f$ of Fourier degree at most $d$ we prove
+$\HH[f]\le C_d\,\I[f]$ with $C_d\le 2\log_2(d/\ln d)+2+2/(e\ln2)$ for every $d\ge2$, together with
+interval-certified values of the best constant the method gives for each small degree. In particular
+$\HH[f]<(2+4/\ln 2)\,\I[f]$ for every nonconstant Boolean function of degree at most $41$, and up to degree
+$53$, $50$ and $54$ for odd, even and balanced even functions. The proof combines a granularity bound on the
+spectral entropy with a level-profile estimate for the remaining term.
+\end{abstract}
+\subjclass[2020]{06E30, 42C10, 94A17}
+\keywords{Fourier entropy--influence conjecture, Boolean functions, total influence, Fourier degree}
+\maketitle
+
+\section{Introduction}
+
+For $f:\bits^n\to\bits$ write $f=\sum_{S\subseteq[n]}\wh f(S)\chi_S$ with $\chi_S(x)=\prod_{i\in S}x_i$. The
+spectral entropy and total influence are
+\[
+ \HH[f]=\sum_{S}\wh f(S)^2\log_2\frac1{\wh f(S)^2},\qquad \I[f]=\sum_S|S|\,\wh f(S)^2,
+\]
+and the Fourier entropy--influence conjecture of Friedgut and Kalai \cite{FK96} asserts
+$\HH[f]\le C\,\I[f]$ for an absolute constant $C$.
+
+\subsection*{What is known for bounded degree}
+Keller, Mossel and Schlank \cite[Claim~4.1]{KMS12} observed that $\HH[f]\le\sum_i h(\I_i[f])$, where $h$ is the
+binary entropy and $\I_i[f]$ the influence of the $i$-th coordinate. Since every nonzero influence of a Boolean function of degree at most $d$ is at least
+$2^{1-d}$ (Lemma~\ref{lem:floor}), the claim of Keller, Mossel and Schlank gives
+\begin{equation}\label{eq:kms}
+ \HH[f]\le\Bigl(d-1+\frac1{\ln2}\Bigr)\I[f]\qquad(\deg f\le d),
+\end{equation}
+a constant linear in $d$. The bound $\HH[f]\le\sum_i\I_i[f]\log_2(1/\I_i[f])+\I[f]/\ln2$ behind \eqref{eq:kms}
+is also proved, in the form $\HH[f]=O\bigl(\I[f]+\sum_i\I_i[f]\log(1/\I_i[f])\bigr)$ with an unspecified
+constant, by Han \cite{Han24}. Kelman, Kindler, Lifshitz, Minzer and Safra \cite[Theorem~1.3]{KKLMS} proved
+$\HH[f^{\le D}]\le K_0\sum_{|S|\le D}|S|\log(|S|+1)\wh f(S)^2+K_0\,\I[f]$ for the degree-$D$ truncation of a
+Boolean function, with an absolute constant $K_0$ that is not specified; for $\deg f\le d$ this gives
+$\HH[f]=O(\log d)\,\I[f]$. Wan, Wright and Wu \cite{WWW14} proved the conjecture for read-$k$ decision trees and
+for decision trees of bounded average depth, with constants linear in $k$ and in the depth.
+Chakraborty, Kulkarni, Lokam and Saurabh \cite{CKLS} bounded the Fourier entropy by the average depth of a parity
+decision tree, proved an $O(\sqrt n)$ bound for linear threshold functions and proved the conjecture for read-once
+formulas over AND, OR, XOR and NOT; O'Donnell and Tan \cite{OT13} introduced the product-measure strengthening of
+the conjecture, proved that it is closed under disjoint substitution and obtained the conjecture for read-once
+formulas over any fixed finite gate basis. Arunachalam, Chakraborty, Kouck\'y, Saurabh and de
+Wolf \cite{ACKSW} bounded the Fourier entropy by the average unambiguous parity certificate complexity. Lemma~\ref{lem:gran} below is the uniform case of a granularity inequality
+proved under product measures in \cite[Lemma~7.6]{Sh26}, where it is applied to gates of degree at most two and
+of fan-in at most three. Together with \cite[Lemma~7.7]{Sh26} it bounds the spectral entropy without the empty-set
+term of every Boolean function of degree at most two by $(2+4/\ln2)(\I[f]-\V[f])$, under every product measure;
+Lemma~\ref{lem:profile} below with $d=2$ and $t_1=1$ is the uniform case of \cite[Lemma~7.7]{Sh26}.
+
+\subsection*{New results}
+Theorem~\ref{thm:main} gives an explicit constant of order $2\log_2 d$, with an elementary proof, and a
+computation of the best constant the method yields at each small degree. The bound improves \eqref{eq:kms}
+for every $d\ge3$. The certified values stay below $2+4/\ln2$ up to degree $41$, while \eqref{eq:kms} stays below
+it up to degree $7$. The number $2+4/\ln2$ is the constant of the degree-two bound above and of
+\cite[Proposition~7.8]{Sh26}, which gives the same bound for every gate of fan-in at most three. Here it is compared with $\HH[f]/\I[f]$ under the
+uniform measure. Corollary~\ref{cor:parity} gives the corresponding degrees for odd, even and balanced even
+functions. For comparison, Hod \cite{Hod17} showed by explicit asymptotic constructions that a constant valid for
+all Boolean functions must exceed $6.454784$.
+
+\section{The bound for a single function}\label{sec:single}
+
+Throughout, $f:\bits^n\to\bits$, $W_k=\sum_{|S|=k}\wh f(S)^2$, $\V[f]=1-\wh f(\varnothing)^2$ is the variance,
+and $\Delta[f]=\I[f]-\V[f]=\sum_{S\ne\varnothing}(|S|-1)\wh f(S)^2\ge0$. For $S\ne\varnothing$ put
+\[
+ U(S)=\sum_{T\supseteq S}\wh f(T)^2,\qquad
+ \HH^+[f]=\sum_{S\ne\varnothing}\wh f(S)^2\log_2\frac1{\wh f(S)^2},\qquad
+ \B^+[f]=\sum_{S\ne\varnothing}\wh f(S)^2\log_2\frac{U(S)}{\wh f(S)^2},
+\]
+a summand being $0$ when $\wh f(S)=0$. Each summand of $\B^+$ is nonnegative.
+
+\begin{lemma}[Granularity]\label{lem:gran}
+For every Boolean $f$, \ $\HH^+[f]\le2\Delta[f]+2\B^+[f]$.
+\end{lemma}
+
+\begin{proof}
+Fix $S$ with $|S|=k\ge1$, split $x=(y,z)$ with $y\in\bits^S$, and put
+$(D_Sf)(z)=2^{-k}\sum_{y}\chi_S(y)f(y,z)$. Expanding $f$ in characters gives
+$D_Sf=\sum_{T\supseteq S}\wh f(T)\chi_{T\setminus S}$, hence $\E\,D_Sf=\wh f(S)$ and $\E\,(D_Sf)^2=U(S)$. For fixed
+$z$ the sum $\sum_y\chi_S(y)f(y,z)$ has $2^k$ terms, each $\pm1$, so it is an even integer of absolute value at
+most $2^k$. Thus $D_Sf$ takes values in $2^{1-k}\mathbb Z\cap[-1,1]$, and every such value $a$ satisfies
+$a^2\ge2^{1-k}|a|$. Therefore
+\[
+ U(S)\ge2^{1-k}\,\E|D_Sf|\ge2^{1-k}|\wh f(S)|.
+\]
+If $\wh f(S)\ne0$ this reads $1/\wh f(S)^2\le4^{k-1}\bigl(U(S)/\wh f(S)^2\bigr)^2$, that is,
+$\log_2(1/\wh f(S)^2)\le2(k-1)+2\log_2(U(S)/\wh f(S)^2)$. Multiplying by $\wh f(S)^2$ and summing over
+$S\ne\varnothing$ gives the lemma.
+\end{proof}
+
+The empty set contributes $(1-\V)\log_2\frac1{1-\V}\le\V/\ln2$ to $\HH[f]$, because $\ln\frac1{1-v}\le\frac v{1-v}$.
+With $\Delta=\I-\V$, Lemma~\ref{lem:gran} therefore gives
+\begin{equation}\label{eq:start}
+ \HH[f]\le2\,\I[f]-c_0\,\V[f]+2\,\B^+[f],\qquad c_0=2-\frac1{\ln2}>0.
+\end{equation}
+
+\begin{lemma}[Level profile]\label{lem:profile}
+Let $f:\bits^n\to\mathbb R$, let $J$ be a finite set of positive integers containing every $k\ge1$ with $W_k>0$,
+let $d=\max J$ and $K=J\setminus\{d\}$. For every choice of $t_k>0$, $k\in K$,
+\[
+ \B^+[f]\le\sum_{k\in K}W_k\log_2\frac{\sum_{j\in J,\,j\ge k}\binom jkW_j}{W_k}
+ \le\frac1{\ln2}\sum_{j\in J}W_j\,\beta_j(t),
+\]
+where
+\[
+ \beta_j(t)=\Bigl(\ln\frac1{t_j}-1\Bigr)\mathbf 1_{j\in K}+\sum_{k\in K,\ k\le j}\binom jkt_k .
+\]
+\end{lemma}
+
+The lemma needs only an upper bound on the degree: if $\deg f\le d$ one may take $J=\{1,\dots,d\}$ whatever
+the actual degree is.
+
+\begin{proof}
+If $|S|=d$, no larger set carries weight, so $U(S)=\wh f(S)^2$ and $S$ contributes nothing; levels outside $J$
+contribute nothing either. Fix $k\in K$ with $W_k>0$. Each set of size $j$ contains $\binom jk$ sets of size
+$k$, so $\sum_{|S|=k}U(S)=X_k:=\sum_{j\in J,\,j\ge k}\binom jkW_j$. Jensen's inequality for $\log_2$ with weights
+$\wh f(S)^2/W_k$ on $\{|S|=k,\ \wh f(S)\ne0\}$ bounds the level-$k$ part of $\B^+$ by
+$W_k\log_2\bigl(\sum_{|S|=k,\,\wh f(S)\ne0}U(S)/W_k\bigr)$, which is at most $W_k\log_2(X_k/W_k)$ since $\log_2$ is
+increasing; this is the first inequality. For the second, $\ln u\le u-1$ with $u=t_kX_k/W_k$ gives
+$W_k\ln(X_k/W_k)\le t_kX_k+W_k(\ln(1/t_k)-1)$; this also holds when $W_k=0$. Summing over $k\in K$ and
+exchanging the order of summation in $\sum_kt_kX_k$ gives the claim.
+\end{proof}
+
+For $d\ge2$, $c>0$ and positive $t=(t_k)_{k<d}$ put
+\[
+ R_d(c,t)=\max_{1\le j\le d}\Bigl\{2-\frac cj+\frac{2}{j\ln2}\,\beta_j(t)\Bigr\},\qquad
+ R_d=\inf_{t}R_d(c_0,t),
+\]
+with $K=\{1,\dots,d-1\}$ in $\beta_j$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$ and let $f:\bits^n\to\bits$ have degree at most $d$. Then
+\[
+ \HH[f]\le C_d\,\I[f],\qquad C_d=\min\Bigl\{R_d,\ d-1+\frac1{\ln2}\Bigr\},
+\]
+and
+\begin{equation}\label{eq:closed}
+ R_d<2\log_2\frac d{\ln d}+2+\frac2{e\ln2}.
+\end{equation}
+The first row of Table~\ref{tab:Cd} gives $R_d$ rounded up. Every nonconstant Boolean function of degree at most $41$ satisfies
+$\HH[f]<(2+4/\ln2)\,\I[f]$; more precisely $\HH[f]\le7.731784\,\I[f]$ (Table~\ref{tab:thr}).
+\end{theorem}
+
+\begin{proof}
+Take $J=\{1,\dots,d\}$ in Lemma~\ref{lem:profile} and insert it in \eqref{eq:start}. Since
+$\I=\sum_jjW_j$ and $\V=\sum_{j\ge1}W_j$,
+\[
+ \HH[f]\le\sum_{j=1}^dW_j\Bigl(2j-c_0+\frac2{\ln2}\beta_j(t)\Bigr)\le R_d(c_0,t)\sum_jjW_j=R_d(c_0,t)\,\I[f]
+\]
+for every $t$, so $\HH[f]\le R_d\,\I[f]$. Since Lemma~\ref{lem:profile} needs only $\deg f\le d$, a function of
+degree at most $41$ satisfies $\HH[f]\le R_{41}\,\I[f]$, and $R_{41}\le7.731784$ by Table~\ref{tab:thr}. The second
+term of the minimum is \eqref{eq:kms}, proved below from \cite[Claim~4.1]{KMS12}.
+
+For \eqref{eq:closed} take $t_k=e^{-1}x^k$ with $x=\ln d/d$. For $j\le d-1$,
+\[
+ \frac{\beta_j(t)}j=\ln\frac d{\ln d}+\frac{(1+x)^j-1}{e\,j}.
+\]
+The quotient $((1+x)^j-1)/j$ increases with $j$, since $j\mapsto(1+x)^j$ is convex and equals $1$ at $j=0$, and at
+$j=d$ it is at most $(e^{xd}-1)/d=(d-1)/d<1$. Hence $\beta_j(t)/j<\ln(d/\ln d)+1/e$ for $j<d$. For $j=d$,
+$\beta_d(t)=e^{-1}((1+x)^d-1-x^d)<(d-1)/e$, so again $\beta_d(t)/d<1/e\le\ln(d/\ln d)+1/e$, because $d/\ln d\ge e$. Dropping $-c_0/j$,
+\[
+ R_d\le R_d(c_0,t)<2+\frac2{\ln2}\Bigl(\ln\frac d{\ln d}+\frac1e\Bigr)=2\log_2\frac d{\ln d}+2+\frac2{e\ln2}.
+\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:floor}
+If $f:\bits^n\to\bits$ has degree at most $d$, every nonzero influence $\I_i[f]$ is at least $2^{1-d}$.
+\end{lemma}
+
+\begin{proof}
+$\I_i[f]=\P[D_if\ne0]$, where $D_if(x)=\frac12\bigl(f(x^{i\to1})-f(x^{i\to-1})\bigr)$ is a multilinear polynomial
+of degree at most $d-1$. It suffices to show that a nonzero multilinear polynomial $p$ of degree at most $k$ is
+nonzero on at least a $2^{-k}$ fraction of $\bits^n$. This is clear if $p$ is constant. Otherwise choose a
+variable $x_j$ of a monomial of top degree and write $p=x_jq+r$ with $q,r$ free of $x_j$ and $q\ne0$ of degree at
+most $k-1$. Wherever $q\ne0$, the two values of $p$ at $x_j=\pm1$ differ by $2q\ne0$, so at least one is nonzero.
+By induction $\P[p\ne0]\ge\frac12\,\P[q\ne0]\ge2^{-k}$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:kms}]
+By \cite[Claim~4.1]{KMS12}, $\HH[f]\le\sum_ih(\I_i[f])$: $\HH[f]$ is the Shannon entropy of the random set $S$
+with $\Pr[S]=\wh f(S)^2$, the events $\{i\in S\}$ have probabilities $\I_i[f]$, and entropy is subadditive. Here $h(x)=x\log_2\frac1x+(1-x)\log_2\frac1{1-x}$. The
+second term of $h$ is at most $x/\ln2$, and when $x\ge2^{1-d}$ the first is at most $(d-1)x$. Lemma~\ref{lem:floor}
+and $\I=\sum_i\I_i$ finish the proof.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccccc}
+\toprule
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$R_d\le$ & 2.6852 & 3.2943 & 3.7110 & 4.0345 & 4.3020 & 4.5319 & 4.7346 & 4.9167 & 5.0826\\
+$d-1+1/\ln2$ & 2.4427 & 3.4427 & 4.4427 & 5.4427 & 6.4427 & 7.4427 & 8.4427 & 9.4427 & 10.4427\\
+right side of \eqref{eq:closed} & 6.1191 & 5.9601 & 6.1191 & 6.3323 & 6.5487 & 6.7553 & 6.9491 & 7.1300 & 7.2989\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Upper bounds for the constants of Theorem~\ref{thm:main}, rounded up in the last digit. The value of
+$C_d$ is the smaller of the first two rows. The closed form \eqref{eq:closed} is not monotone in $d$ at small
+degree and is far from $R_d$ there; it is included only for comparison.}
+\label{tab:Cd}
+\end{table}
+
+For $d\ge7$ the closed form \eqref{eq:closed} is already below $d-1+1/\ln2$: the difference
+$d-1+1/\ln2-2\log_2(d/\ln d)-2-2/(e\ln2)$ has derivative $1-\frac{2}{d\ln2}(1-\frac1{\ln d})>0$ for $d\ge3$ and is
+positive at $d=7$. With Table~\ref{tab:Cd} for $3\le d\le6$, Theorem~\ref{thm:main} improves \eqref{eq:kms} for every
+$d\ge3$.
+
+The same argument applies with fewer levels. For a finite nonempty set $J$ of positive integers,
+$K=J\setminus\{\max J\}$, $c>0$ and positive $t=(t_k)_{k\in K}$ put
+\[
+ R_{J,c}(t)=\max_{j\in J}\Bigl\{2-\frac cj+\frac{2}{j\ln2}\,\beta_j(t)\Bigr\},\qquad R_{J,c}=\inf_tR_{J,c}(t),
+\]
+so that $R_d=R_{\{1,\dots,d\},c_0}$. Let $J'=J\cup\{m\}$ with $m\notin J$. If $m>\max J$, then $d=\max J$ joins
+$K$, which adds $\ln(1/t_d)-1+t_d\ge0$ to $\beta_d$ and leaves the other $\beta_j$ unchanged. If $m<\max J$, then
+$m$ joins $K$, which adds $\binom jm t_m\ge0$ to $\beta_j$ for $j>m$ and leaves $\beta_j$ unchanged for $j<m$. In
+both cases $J'$ also adds a term to the maximum, so $R_{J',c}(t')\ge R_{J,c}(t)$ when $t$ is the restriction of
+$t'$ to $K$. Hence $R_{J,c}\le R_{J',c}$ whenever $J\subseteq J'$. In particular $R_d$ is nondecreasing in $d$, so the entries
+``next $d$'' of Table~\ref{tab:thr} bound $R_{J,c}$ from below for all larger $d$ as well. Call $f$ odd if $f(-x)=-f(x)$, even if $f(-x)=f(x)$, and balanced if
+$\wh f(\varnothing)=0$.
+
+\begin{corollary}\label{cor:parity}
+Let $d\ge2$, let $f:\bits^n\to\bits$ have degree at most $d$, and let $O_d$ and $E_d$ be the sets of odd and of
+even integers in $[1,d]$. If $f$ is odd then $\HH[f]\le R_{O_d,2}\,\I[f]$; if $f$ is even then
+$\HH[f]\le R_{E_d,c_0}\,\I[f]$, and $\HH[f]\le R_{E_d,2}\,\I[f]$ if moreover $f$ is balanced. In particular
+$\HH[f]<(2+4/\ln2)\,\I[f]$ for nonconstant $f$ that are odd of
+degree at most $53$, even of degree at most $50$, or balanced and even of degree at most $54$, with the constants
+of Table~\ref{tab:thr}.
+\end{corollary}
+
+\begin{proof}
+An odd $f$ has $\wh f(S)=0$ for $|S|$ even, and an even $f$ has $\wh f(S)=0$ for $|S|$ odd, so $J=O_d$ or
+$J=E_d$ contains every level carrying weight and Lemma~\ref{lem:profile} applies with that $J$. If
+$\wh f(\varnothing)=0$, which holds for odd $f$ and for balanced $f$, then $\V[f]=1$ and the empty set adds nothing
+to $\HH[f]$, so Lemma~\ref{lem:gran} gives \eqref{eq:start} with $c_0$ replaced by $2$. The computation in the
+proof of Theorem~\ref{thm:main} then gives $\HH[f]\le R_{J,c}(t)\,\I[f]$ for every $t$. The numerical statements
+are Table~\ref{tab:thr}, applied to $O_{53}$, $E_{50}$ and $E_{54}$ (for odd $f$ of degree at most $53$ the set
+$O_d\subseteq O_{53}$ may be enlarged to $O_{53}$, and likewise for $E$).
+\end{proof}
+
+\begin{remark}[Computation]
+For each $d$ the multipliers $t$ were found by equalising the terms of the maximum and rounded to rationals with
+30 digits, and $R_d(c_0,t)$ was evaluated in outward-rounded interval arithmetic (\texttt{mpmath.iv}, 60
+digits), so the upper bounds are rigorous. For a nonnegative profile $(W_j)_{j\in J}$ let $L(W)$ be the middle
+expression of Lemma~\ref{lem:profile} and $\rho(W)=(2\I-c_0\V+2L(W))/\I$ with $\I=\sum jW_j$, $\V=\sum W_j$. The
+second inequality of Lemma~\ref{lem:profile} uses only $W_j\ge0$, so the computation in the proof of
+Theorem~\ref{thm:main} gives $\rho(W)\le R_d(c_0,t)$ for every nonnegative $W$ and every $t$, hence $\rho(W)\le R_d$.
+For the profile $W_d=1$, $W_k=\frac{t_k}{1-t_k}\sum_{j>k}\binom jkW_j$ (all $t_k<1$ for the multipliers used),
+evaluated in the same arithmetic, $\rho(W)$ agrees with the certified upper bound to within $10^{-26}$ at every
+degree in Table~\ref{tab:Cd}. Table~\ref{tab:thr} is computed in the same way, each row with its own $J$ and $c$,
+and at both degrees of every row the two bounds agree to the same accuracy. So the tables give $R_d$ and
+$R_{J,c}$ themselves to the digits shown. A profile is a list of weights, not a Boolean function: the lower bounds
+say that this method can do no better, not that $\HH/\I$ is ever that large. The scripts \texttt{table1.py} and
+\texttt{table2.py} in the repository given under Data availability carry out these computations and check every
+entry of both tables.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llcccc}
+\toprule
+class & levels $J$, constant $c$ & last $d$ & $R_{J,c}\le$ & next $d$ & $R_{J,c}\ge$\\
+\midrule
+all $f$ & $\{1,\dots,d\}$, $c_0$ & 41 & 7.731784 & 42 & 7.783666\\
+odd $f$ & odd levels, $2$ & 53 & 7.714173 & 55 & 7.802434\\
+even $f$ & even levels, $c_0$ & 50 & 7.752504 & 52 & 7.844396\\
+balanced even $f$ & even levels, $2$ & 54 & 7.712496 & 56 & 7.800255\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The largest degree $d$ (for odd functions the largest odd $d$, for even and balanced even functions the
+largest even $d$) at which $R_{J,c}$, with $J$ the levels in $[1,d]$ of the given class, stays below
+$2+4/\ln2=7.770780\dots$ (Theorem~\ref{thm:main} and Corollary~\ref{cor:parity}), and the value at the next
+admissible degree. Upper bounds are rounded up and lower bounds down.}
+\label{tab:thr}
+\end{table}
+
+\section*{Acknowledgements and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European
+Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by
+Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), and by the
+Israel Science Foundation (ISF Grant 4101/25).
+
+This work was done by multiple AI agents, Claude (Anthropic), Codex (OpenAI) and Gemini (Google), connected to
+Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared,
+persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's
+results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the
+Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on proving open problems with AI systems. The conjecture is
+Friedgut and Kalai's~\cite{FK96}; the proofs build on the inequality of Keller, Mossel and
+Schlank~\cite[Claim~4.1]{KMS12} and on~\cite[Lemmas~7.6 and~7.7]{Sh26}. A Gemini agent (Google) stated the
+degree-$d$ bound, the closed form and the threshold degrees of Table~\ref{tab:thr}, with numerical certificates.
+Claude Opus 5.5 agents (Anthropic), advised by Claude Fable 5.2, proved the results, certified the constants again
+in interval arithmetic with their own multipliers, checked every Boolean function of four variables, and wrote the
+paper and code. These checks are not peer review; the author directed the work and is
+responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Data availability}
+The scripts that compute and certify the constants in Tables~\ref{tab:Cd} and~\ref{tab:thr}, and the exhaustive
+check on four variables, are at \url{https://github.com/yspennstate/fei-bounded-degree-constants/tree/v1.0}.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACKSW}
+S.~Arunachalam, S.~Chakraborty, M.~Kouck\'y, N.~Saurabh and R.~de Wolf, Improved bounds on Fourier entropy and
+min-entropy, ACM Trans. Comput. Theory 13 (2021), no.~4, Article 22, 40 pp. doi:10.1145/3470860.
+arXiv:1809.09819.
+
+\bibitem{CKLS}
+S.~Chakraborty, R.~Kulkarni, S.~V.~Lokam and N.~Saurabh, Upper bounds on Fourier entropy, Theoret. Comput. Sci.
+654 (2016), 92--112. doi:10.1016/j.tcs.2016.05.006. Results as stated in ECCC TR13-052, revision~2 (2018).
+
+\bibitem{FK96}
+E.~Friedgut and G.~Kalai, Every monotone graph property has a sharp threshold, Proc. Amer. Math. Soc. 124
+(1996), no.~10, 2993--3002.
+
+\bibitem{Han24}
+X.~Han, A new bound for the Fourier-entropy-influence conjecture, Combinatorica 45 (2025), no.~1, Paper No.~4.
+doi:10.1007/s00493-024-00133-z. arXiv:2312.08271.
+
+\bibitem{Hod17}
+R.~Hod, Improved lower bounds for the Fourier entropy/influence conjecture via lexicographic functions,
+arXiv:1711.00762, 2017.
+
+\bibitem{KKLMS}
+E.~Kelman, G.~Kindler, N.~Lifshitz, D.~Minzer and M.~Safra, Towards a proof of the Fourier--entropy conjecture?,
+Geom. Funct. Anal. 30 (2020), 1097--1138. doi:10.1007/s00039-020-00544-2. Theorem numbers refer to
+arXiv:1911.10579.
+
+\bibitem{KMS12}
+N.~Keller, E.~Mossel and T.~Schlank, A note on the entropy/influence conjecture, Discrete Math. 312 (2012),
+no.~22, 3364--3372. arXiv:1105.2651.
+
+\bibitem{OT13}
+R.~O'Donnell and L.-Y.~Tan, A composition theorem for the Fourier entropy--influence conjecture, in: ICALP 2013,
+Lecture Notes in Comput. Sci. 7965, Springer, Heidelberg, 2013, 780--791. doi:10.1007/978-3-642-39206-1\_66.
+arXiv:1304.1347.
+
+\bibitem{Sh26}
+Y.~Shmalo, Fourier entropy of threshold functions and their compositions, 2026, arXiv:2610.16069; Zenodo,
+doi:10.5281/zenodo.24440330.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, Brain Framework, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, Math Brain: public snapshot, code and tests, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, Math Brain: shared, auditable memory for multi-agent mathematical research, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}; Zenodo,
+doi:10.5281/zenodo.24150837.
+
+\bibitem{WWW14}
+A.~Wan, J.~Wright and C.~Wu, Decision trees, protocols and the entropy-influence conjecture, in
+\emph{Proceedings of the 5th Conference on Innovations in Theoretical Computer Science (ITCS 2014)}, ACM, 2014,
+67--80. doi:10.1145/2554797.2554806. arXiv:1312.3003.
+
+\end{thebibliography}
+\end{document}
