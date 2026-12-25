@@ -1,5 +1,7 @@
 # Explicit Fourier entropy–influence constants for Boolean functions of bounded degree
 
+Zenodo: [doi:10.5281/zenodo.24453739](https://doi.org/10.5281/zenodo.24453739) (all versions).
+
 Yitzchak Shmalo
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Declarations](DECLARATIONS.md)
